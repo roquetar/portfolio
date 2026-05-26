@@ -1,0 +1,235 @@
+/* Définition des variables de couleurs globales */
+:root {
+    --bg-main: #0d1117; 
+    --bg-card: #161b22; 
+    --web-js: #f7df1e;
+    --elec-copper: #d29922;
+    --net-green: #00ff41;
+    --soft-blue: #58a6ff;
+    --text-light: #c9d1d9;
+    --text-muted: #8b949e;
+}
+
+/* Réinitialisation du modèle de boîte */
+* {
+    box-sizing: border-box;
+}
+
+/* Configuration globale du corps de la page */
+body {
+    font-family: 'Courier New', Courier, monospace;
+    background-color: var(--bg-main);
+    color: var(--text-light);
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* --- NAVIGATION --- */
+nav {
+    position: sticky;
+    top: 0;
+    background: rgba(22, 27, 34, 0.98);
+    border-bottom: 2px solid var(--net-green);
+    z-index: 1000;
+    width: 100%;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.8rem;
+    margin: 0;
+    list-style: none;
+}
+
+nav ul li {
+    margin: 0;
+    width: auto;
+    transform: none;
+    opacity: 1;
+}
+
+nav a { 
+    color: var(--net-green); 
+    text-decoration: none; 
+    font-weight: bold; 
+    font-size: 0.85rem; 
+    padding: 0.5rem 0.8rem;
+    border: 1px solid transparent;
+    transition: all 0.2s ease-in-out;
+}
+
+nav a:hover {
+    border: 1px solid var(--net-green);
+    background: rgba(0, 255, 65, 0.1);
+    box-shadow: 0 0 5px var(--net-green);
+}
+
+/* --- EN-TÊTE & PROJET PROFESSIONNEL --- */
+header { 
+    text-align: center; 
+    padding: 4rem 1rem; 
+    border-bottom: 1px dashed #30363d; 
+}
+
+#projet-pro { 
+    max-width: 800px; 
+    margin: 2rem auto; 
+    padding: 2rem; 
+    background: var(--bg-card); 
+    border: 1px double var(--soft-blue); 
+}
+
+/* --- LIGNE TEMPORELLE (TIMELINE) --- */
+main { 
+    position: relative; 
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+main::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--web-js), var(--elec-copper), var(--net-green), var(--soft-blue));
+    transform: translateX(-50%);
+}
+
+section { 
+    padding: 4rem 1rem; 
+    position: relative; 
+    z-index: 2; 
+}
+
+h2.year-title { 
+    text-align: center; 
+    font-size: 1.8rem; 
+    margin-bottom: 3rem; 
+}
+
+ul.timeline { 
+    list-style: none; 
+    max-width: 1000px; 
+    margin: 0 auto; 
+    padding: 0; 
+}
+
+ul.timeline li { 
+    margin-bottom: 4rem; 
+    width: 50%; 
+    position: relative; 
+    opacity: 0; 
+    transform: translateY(20px); 
+    transition: 0.6s ease-out; 
+}
+
+ul.timeline li.is-visible { 
+    opacity: 1; 
+    transform: translateY(0); 
+}
+
+ul.timeline li:nth-child(odd) { 
+    padding-right: 3rem; 
+    text-align: right; 
+    left: 0; 
+}
+
+ul.timeline li:nth-child(even) { 
+    margin-left: 50%; 
+    padding-left: 3rem; 
+    text-align: left; 
+}
+
+ul.timeline li::after {
+    content: ''; 
+    position: absolute; 
+    top: 20px; 
+    width: 14px; 
+    height: 14px;
+    background: var(--bg-main); 
+    border: 2px solid white; 
+    border-radius: 50%; 
+    z-index: 3;
+}
+
+ul.timeline li:nth-child(odd)::after { right: -9px; }
+ul.timeline li:nth-child(even)::after { left: -9px; }
+
+/* --- CARTES D'ACTIVITÉS --- */
+article { 
+    background: var(--bg-card); 
+    padding: 1.8rem; 
+    border: 1px solid #30363d; 
+    width: 100%;
+    min-height: 100px;
+}
+
+.badge-heures { 
+    display: inline-block; 
+    padding: 2px 8px; 
+    background: #30363d; 
+    color: white; 
+    font-size: 0.8rem; 
+    margin-bottom: 1rem; 
+}
+
+.analyse-reflexive { 
+    display: block;
+    margin-top: 1.5rem; 
+    padding-top: 1rem; 
+    border-top: 1px solid #30363d; 
+    font-size: 0.9rem; 
+    text-align: left;
+    color: #8b949e;
+}
+
+/* --- THÉMATISATION DES BORDURES --- */
+.theme-web { border-left: 5px solid var(--web-js); }
+.theme-elec { border-left: 5px solid var(--elec-copper); }
+.theme-cyber { border-left: 5px solid var(--net-green); }
+.theme-soft { border-left: 5px solid var(--soft-blue); }
+
+/* --- MÉDIAS ET PIED DE PAGE --- */
+figure { 
+    margin: 1rem 0; 
+    display: flex; 
+    gap: 5px; 
+    justify-content: inherit; 
+}
+
+img { 
+    width: 80px; 
+    height: 80px; 
+    background: #30363d; 
+    border-radius: 4px; 
+    object-fit: cover; 
+}
+
+footer { 
+    text-align: center; 
+    padding: 3rem; 
+    border-top: 1px solid #30363d; 
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    margin: 1rem 0;
+    background: transparent;
+    color: var(--net-green);
+    border: 1px solid var(--net-green);
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.btn:hover {
+    background: var(--net-green);
+    color: var(--bg-main);
+}
